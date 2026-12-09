@@ -19,6 +19,9 @@ permissions:
 jobs:
   release:
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","nixos"]') }}
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Release Please
         id: release
@@ -46,3 +49,57 @@ jobs:
         run: |
           gh release upload "${{ steps.release.outputs.tag_name }}" \
             result/cloudflare-email.zip --clobber
+
+  # Last, once the release (and its zip) is public: Packagist, where sites resolve
+  # avunu/cloudflare-email from.
+  packagist:
+    needs: release
+    if: ${{ needs.release.outputs.release_created }}
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","nixos"]') }}
+    timeout-minutes: 15
+    permissions:
+      issues: write
+    steps:
+      - name: Tell Packagist, and wait until it serves the version
+        # Packagist only learns of a tag when told (or by its own slow crawl); sites
+        # resolve avunu/* from it. The API token is the "safe" one (update-package only).
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+          PACKAGE: avunu/cloudflare-email
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: |
+          if [ -z "$PACKAGIST_USERNAME" ] || [ -z "$PACKAGIST_TOKEN" ]; then
+            echo "::error::PACKAGIST_USERNAME and PACKAGIST_TOKEN must be set (org or repository secrets)"
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_TOKEN" \
+            -d "{\"repository\":\"https://github.com/$GITHUB_REPOSITORY\"}" \
+            https://packagist.org/api/update-package
+          echo
+          # Packagist lists a tag as written (v1.2.3) or normalized (1.2.3).
+          for _ in $(seq 1 20); do
+            if curl -fsS "https://repo.packagist.org/p2/$PACKAGE.json" \
+              | grep -Eq "\"version\":\"($TAG|${TAG#v})\""; then
+              echo "$PACKAGE $TAG is on Packagist"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::$PACKAGE $TAG did not appear on Packagist within 10 minutes"
+          exit 1
+
+      - name: Report it
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: |
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Release $TAG is not on Packagist" \
+            --body "The release \`$TAG\` is out, but Packagist was not told or does not list it yet, so sites cannot resolve it with Composer.
+
+          Check the PACKAGIST_USERNAME / PACKAGIST_TOKEN secrets, then re-run [this workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) (the failed job only)."
