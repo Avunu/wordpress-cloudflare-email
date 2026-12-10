@@ -50,8 +50,15 @@ try {
 	);
 
 	await page.goto(`${url}${LOG_PAGE}`, { waitUntil: "networkidle" });
-	// Give React a beat to mount (or to throw, which we'd capture above).
-	await page.waitForTimeout(2000);
+	// Wait for the seeded row instead of sleeping a fixed time: the table mounts first and the rows
+	// follow the log REST request, which on a loaded runner (PHP in WebAssembly) can land well after
+	// network idle. `count()` below does not wait, so without this the row and badge checks raced
+	// the request. A row that never arrives still fails those checks once this times out.
+	await page
+		.getByText("Hello from the browser test")
+		.first()
+		.waitFor({ timeout: 60_000 })
+		.catch(() => {});
 
 	const rootHtml = await page
 		.locator("#cloudflare-email-log-root")
