@@ -4,7 +4,7 @@
   "license": "MIT",
   "require": {
     "php": ">=8.4",
-    "php-stubs/wordpress-stubs": "^6.8",
+    "php-stubs/wordpress-stubs": "^7.1",
     "php-stubs/wp-cli-stubs": "^3.0",
     "szepeviktor/phpstan-wordpress": "^2.0"
   },
