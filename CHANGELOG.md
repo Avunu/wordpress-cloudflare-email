@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/Avunu/wordpress-cloudflare-email/compare/v0.4.0...v0.4.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** bump actions/setup-node ([#86](https://github.com/Avunu/wordpress-cloudflare-email/issues/86)) ([d55f634](https://github.com/Avunu/wordpress-cloudflare-email/commit/d55f634b1f14269fdc95de30d26aed20ebfd320a))
+* **deps:** bump the npm group across 1 directory with 10 updates ([#88](https://github.com/Avunu/wordpress-cloudflare-email/issues/88)) ([1d5f70c](https://github.com/Avunu/wordpress-cloudflare-email/commit/1d5f70c1dc54422fd0d688edc6cf4eec43816255))
+
 ## [0.4.0](https://github.com/Avunu/wordpress-cloudflare-email/compare/v0.3.0...v0.4.0) (2026-12-10)
 
 
