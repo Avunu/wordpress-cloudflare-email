@@ -119,14 +119,14 @@ Commits to `main` follow [Conventional Commits](https://www.conventionalcommits.
 
 ## Part of the Cloudflare Email suite
 
-Four open-source projects work together to give business systems email without SMTP credentials or IMAP polling:
+Four open-source projects work together to give business systems email without SMTP credentials or IMAP polling. Their shared documentation, the inbound contract and its test vectors live in the suite repository, [Avunu/cloudflare-email](https://github.com/Avunu/cloudflare-email), published at [docs.avunu.net/cloudflare-email/](https://docs.avunu.net/cloudflare-email/):
 
-| Project                                                                                 | Role                                                                                                                       |
-| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [cloudflare-email-relay](https://github.com/Avunu/cloudflare-email-relay)               | Multi-tenant inbound Worker: stores each message in R2, then delivers it to the right system with signed, retried requests |
-| [cloudflare_email_delivery](https://github.com/Avunu/cloudflare_email_delivery)         | Frappe and ERPNext adapter                                                                                                 |
-| [mail_cloudflare](https://github.com/Avunu/avunu-odoo-addons/tree/18.0/mail_cloudflare) | Odoo adapter                                                                                                               |
-| [wordpress-cloudflare-email](https://github.com/Avunu/wordpress-cloudflare-email)       | WordPress plugin: outbound mail and a delivery log                                                                         |
+| Project                                                                           | Role                                                                                                                       |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [cloudflare-email-relay](https://github.com/Avunu/cloudflare-email-relay)         | Multi-tenant inbound Worker: stores each message in R2, then delivers it to the right system with signed, retried requests |
+| [cloudflare_email_delivery](https://github.com/Avunu/cloudflare_email_delivery)   | Frappe and ERPNext adapter                                                                                                 |
+| [mail_cloudflare](https://github.com/Avunu/mail-addons/tree/18.0/mail_cloudflare) | Odoo adapter                                                                                                               |
+| [wordpress-cloudflare-email](https://github.com/Avunu/wordpress-cloudflare-email) | WordPress plugin: outbound mail and a delivery log                                                                         |
 
 Need it set up for your business? [Avunu](https://avunu.net) can help.
 
