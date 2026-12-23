@@ -23,7 +23,7 @@
 	},
 	"dependencies": {
 		"@stylexjs/stylex": "^0.19.2",
-		"@wordpress/dataviews": "^22.2.0"
+		"@wordpress/dataviews": "^22.3.1"
 	},
 	"devDependencies": {
 		"@babel/core": "^8.1.8",
@@ -33,7 +33,7 @@
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/api-fetch": "^8.4.1",
 		"@wordpress/components": "^45.0.0",
 		"@wordpress/dom-ready": "^5.0.0",
 		"@wordpress/element": "^10.0.0",
@@ -41,7 +41,7 @@
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"rolldown": "^1.5.0",
+		"rolldown": "^1.5.1",
 		"typescript": "^7.0.2"
 	}
 }
