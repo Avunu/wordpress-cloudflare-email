@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.1](https://github.com/Avunu/wordpress-cloudflare-email/compare/v0.4.0...v0.4.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @babel/core from 8.1.5 to 8.1.7 in the npm group ([#97](https://github.com/Avunu/wordpress-cloudflare-email/issues/97)) ([9074dae](https://github.com/Avunu/wordpress-cloudflare-email/commit/9074dae42249f337ce5d6acf4f457623448f9d85))
+* **deps:** bump @babel/core from 8.1.7 to 8.1.8 in the npm group ([#100](https://github.com/Avunu/wordpress-cloudflare-email/issues/100)) ([2b89b28](https://github.com/Avunu/wordpress-cloudflare-email/commit/2b89b288aa5391b72add5419c96434b979d71038))
+* **deps:** bump actions/setup-node ([#86](https://github.com/Avunu/wordpress-cloudflare-email/issues/86)) ([d55f634](https://github.com/Avunu/wordpress-cloudflare-email/commit/d55f634b1f14269fdc95de30d26aed20ebfd320a))
+* **deps:** bump composer/installers ([#98](https://github.com/Avunu/wordpress-cloudflare-email/issues/98)) ([96c269f](https://github.com/Avunu/wordpress-cloudflare-email/commit/96c269fe8de1e06e989fc07a6de72b361ab8c12f))
+* **deps:** bump the github-actions group across 1 directory with 2 updates ([#101](https://github.com/Avunu/wordpress-cloudflare-email/issues/101)) ([cc03627](https://github.com/Avunu/wordpress-cloudflare-email/commit/cc03627634d2d0a1730b0c6ffff476b16d69c7f1))
+* **deps:** bump the npm group across 1 directory with 10 updates ([#88](https://github.com/Avunu/wordpress-cloudflare-email/issues/88)) ([1d5f70c](https://github.com/Avunu/wordpress-cloudflare-email/commit/1d5f70c1dc54422fd0d688edc6cf4eec43816255))
+* **deps:** bump the npm group across 1 directory with 4 updates ([#96](https://github.com/Avunu/wordpress-cloudflare-email/issues/96)) ([d82ee51](https://github.com/Avunu/wordpress-cloudflare-email/commit/d82ee51cf51f81c40307e8788b365e425f3d6979))
+* **deps:** bump the npm group with 3 updates ([#99](https://github.com/Avunu/wordpress-cloudflare-email/issues/99)) ([52bcf92](https://github.com/Avunu/wordpress-cloudflare-email/commit/52bcf927f6e234c694b7a0efd0c8bc032f5e9af8))
+* **deps:** bump the npm group with 7 updates ([#102](https://github.com/Avunu/wordpress-cloudflare-email/issues/102)) ([e8af3f9](https://github.com/Avunu/wordpress-cloudflare-email/commit/e8af3f92d10007520670d0bcf6aece3e2d2ea3e8))
+
 ## [0.4.0](https://github.com/Avunu/wordpress-cloudflare-email/compare/v0.3.0...v0.4.0) (2026-12-10)
 
 
