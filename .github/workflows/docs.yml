@@ -21,6 +21,6 @@ jobs:
   docs:
     permissions:
       contents: read # checkout
-    uses: Avunu/site-docs/.github/workflows/check-docs.yml@v0.5.0
+    uses: Avunu/site-docs/.github/workflows/check-docs.yml@v0.6.0
     with:
       path: wordpress-cloudflare-email
