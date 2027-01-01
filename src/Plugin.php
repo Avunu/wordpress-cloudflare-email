@@ -44,7 +44,9 @@ final class Plugin
         add_filter('pre_wp_mail', [self::class, 'interceptMail'], 9);
 
         if (($from = Config::fromAddress()) !== null) {
-            add_filter('wp_mail_from', static fn(): string => $from);
+            // WooCommerce sets its own address in this filter for each message it sends, after
+            // plugins load: only the last priority comes after it.
+            add_filter('wp_mail_from', static fn(): string => $from, Config::forceFrom() ? PHP_INT_MAX : 10);
         }
         if (($name = Config::fromName()) !== null) {
             add_filter('wp_mail_from_name', static fn(): string => $name);

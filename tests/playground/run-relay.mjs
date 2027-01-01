@@ -13,14 +13,18 @@ const config = (url = RELAY_URL, secret = "relay-test-secret-0123456789") =>
 	`define('CLOUDFLARE_EMAIL_RELAY_URL', '${url}');
 	define('CLOUDFLARE_EMAIL_RELAY_SECRET', '${secret}');`;
 
+/** As WooCommerce does around each of its messages, with an address of a domain the relay refuses. */
+const SHOP = "add_filter('wp_mail_from', fn() => 'shop@elsewhere.test');";
+
 /** Send one message and report what the relay saw and what the log says. */
-const send = (server, { to = "['one@example.com']", headers = "[]", answers = "[]", before = config() } = {}) =>
+const send = (server, { to = "['one@example.com']", headers = "[]", answers = "[]", before = config(), prepare = "" } = {}) =>
 	phpJson(
 		server,
 		`$GLOBALS['relay_mock_requests'] = [];
 		$GLOBALS['relay_mock_sent'] = [];
 		$GLOBALS['relay_mock_answers'] = ${answers};
 		$GLOBALS['cloudflare_email_mock_sends'] = [];
+		${prepare}
 		$sent = wp_mail(${to}, 'Relay subject', 'body', ${headers});
 		$t = $wpdb->prefix . 'cloudflare_email_log';
 		return [
@@ -51,6 +55,11 @@ try {
 	t.check("the Cloudflare API is not called", r.api === 0);
 	t.check("the recipients arrive as WordPress built them", r.requests[0]?.mail?.cc?.[0] === "two@example.com");
 	t.check("the send is logged as 'sent'", r.row?.status === "sent", JSON.stringify(r.row));
+
+	r = await send(server, { headers: "['From: Shop <shop@elsewhere.test>']", before: `${config()}\ndefine('CLOUDFLARE_EMAIL_FORCE_FROM', 'true');`, prepare: SHOP });
+	t.check("a forced sender replaces the one a shop sets", r.sent && r.requests[0]?.mail?.from?.address === "no-reply@example.com", JSON.stringify(r.requests[0]?.mail?.from));
+	r = await send(server, { prepare: SHOP });
+	t.check("without it the shop's own stays", r.requests[0]?.mail?.from?.address === "shop@elsewhere.test", JSON.stringify(r.requests[0]?.mail?.from));
 
 	r = await send(server, { answers: "['lost']" });
 	t.check(

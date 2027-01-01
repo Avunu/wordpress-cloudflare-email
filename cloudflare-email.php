@@ -35,6 +35,10 @@
  *   define('CLOUDFLARE_EMAIL_FROM',      'no-reply@your-verified-domain.com');
  *   define('CLOUDFLARE_EMAIL_FROM_NAME', 'Your Site');
  *
+ * --- Sender (optional) ------------------------------------------------------
+ *   define('CLOUDFLARE_EMAIL_FORCE_FROM', true);        // send from CLOUDFLARE_EMAIL_FROM even when
+ *                                                       // a plugin sets its own; default false
+ *
  * --- Logging (optional) -----------------------------------------------------
  *   define('CLOUDFLARE_EMAIL_LOG', false);              // stop logging *successful* sends
  *                                                       // (failures are always logged); default true
