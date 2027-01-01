@@ -74,9 +74,11 @@ const MARK = "@@CFE@@";
  * Plugin::init / Log::maybeUpgrade run every call). The snippet is a function body with
  * `$wpdb` in scope that must `return` a JSON-encodable value; any stray output it produces
  * (notices, warnings) is discarded, and the returned value is emitted between markers.
+ * `before` is PHP to run ahead of WordPress, as wp-config.php would (constants).
  */
-export async function phpJson(server, snippet) {
+export async function phpJson(server, snippet, before = "") {
 	const code = `<?php
+${before}
 require '/wordpress/wp-load.php';
 ob_start();
 $__data = (function () {

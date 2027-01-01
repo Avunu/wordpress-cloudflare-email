@@ -31,7 +31,8 @@ This is a **separate npm package** from the repo root on purpose: its dependenci
 | `npm run test:assets` | **A** — `build/index.asset.php` declares the real WP handles, never lists an unregistered one (`wp-icons`), and the bundle has no un-shimmed `require("react")`. | no |
 | `npm run test:e2e`    | **B** — `wp_mail()` → Cloudflare (mocked) → a `sent` row visible via the DB and the REST API; dropping the table self-heals via `Log::maybeUpgrade()`. | no |
 | `npm run test:browser`| **C** — the log page actually **mounts** the DataViews app (guards the blank-page regression) and shows a sent email as a row. | yes |
-| `npm test`            | A + B (the browser-free gate). | no |
+| `npm run test:relay`  | **D** — `wp_mail()` through the email relay (mocked): the signature, the retry under one id, refusals, and a site with no Cloudflare credential. | no |
+| `npm test`            | A + B + D (the browser-free gate). | no |
 
-`api.cloudflare.com` is stubbed by `mu-plugins/mock-cloudflare.php`; the plugin constants are
+`api.cloudflare.com` is stubbed by `mu-plugins/mock-cloudflare.php` and the relay by `mu-plugins/mock-relay.php`; the plugin constants are
 defined by `mu-plugins/00-cloudflare-config.php`.

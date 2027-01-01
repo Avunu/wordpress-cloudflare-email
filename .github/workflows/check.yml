@@ -80,6 +80,8 @@ jobs:
       - run: npm run test:assets
       # B — backend logging path + self-healing migration (wp-playground, no browser).
       - run: npm run test:e2e
+      # D — sending through the email relay, against a mock that checks the signature.
+      - run: npm run test:relay
 
       # C — the headless-browser render smoke that reproduces the blank page itself.
       # The downloaded Chrome cannot run on NixOS; the self-hosted runner uses nixpkgs' Chromium.

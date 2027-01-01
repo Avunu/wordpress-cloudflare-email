@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace CloudflareEmail;
 
 /**
- * A non-success Cloudflare API response. Carries the error identifiers Cloudflare
- * returned (e.g. `email.sending.error.email.recipient_suppressed`) so callers can
- * react to a specific failure instead of matching on the human-readable message.
+ * A non-success response from the Cloudflare API or the email relay. Carries the error
+ * identifiers it returned (`email.sending.error.email.recipient_suppressed` from the API,
+ * `E_RECIPIENT_SUPPRESSED` from the relay) so callers can react to a
+ * specific failure instead of matching on the human-readable message.
  */
 final class ApiError extends \RuntimeException
 {
-    public const RECIPIENT_SUPPRESSED = 'email.sending.error.email.recipient_suppressed';
+    private const RECIPIENT_SUPPRESSED = ['email.sending.error.email.recipient_suppressed', 'E_RECIPIENT_SUPPRESSED'];
 
     /**
      * @param array<int, string> $identifiers
@@ -21,8 +22,9 @@ final class ApiError extends \RuntimeException
         parent::__construct($message, $status);
     }
 
-    public function has(string $identifier): bool
+    /** Whether the message was refused because a recipient is on the suppression list. */
+    public function isSuppression(): bool
     {
-        return in_array($identifier, $this->identifiers, true);
+        return array_intersect(self::RECIPIENT_SUPPRESSED, $this->identifiers) !== [];
     }
 }

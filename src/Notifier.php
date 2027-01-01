@@ -76,7 +76,9 @@ final class Notifier
             '',
             ...self::summary($record),
             '',
-            __('Allow the API token to read Email Sending suppressions so suppressed recipients can be dropped automatically, or review the suppression list in the Cloudflare dashboard (Email Service → Suppressions), then resend the email from the log.', 'cloudflare-email'),
+            Config::usesRelay()
+                ? __('Turn on "Drop suppressed recipients" for the sending domain in the Cloudflare dashboard so the other recipients still get such an email, or remove the address from the suppression list (Email Service → Suppressions), then resend the email from the log.', 'cloudflare-email')
+                : __('Allow the API token to read Email Sending suppressions so suppressed recipients can be dropped automatically, or review the suppression list in the Cloudflare dashboard (Email Service → Suppressions), then resend the email from the log.', 'cloudflare-email'),
         ];
 
         self::send(

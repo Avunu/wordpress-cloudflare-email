@@ -100,7 +100,9 @@ final class Plugin
         }
         echo '<div class="notice notice-warning"><p><strong>' .
             esc_html__('Cloudflare Email', 'cloudflare-email') . ':</strong> ' .
-            esc_html__('not configured. Set CLOUDFLARE_EMAIL_ACCOUNT_ID and CLOUDFLARE_EMAIL_API_TOKEN (wp-config.php constants or environment variables) to route mail through Cloudflare.', 'cloudflare-email') .
+            (Config::usesRelay()
+                ? esc_html__('not configured. CLOUDFLARE_EMAIL_RELAY_URL is set but CLOUDFLARE_EMAIL_RELAY_SECRET is not (wp-config.php constants or environment variables), so mail is not routed through Cloudflare.', 'cloudflare-email')
+                : esc_html__('not configured. Set CLOUDFLARE_EMAIL_RELAY_URL and CLOUDFLARE_EMAIL_RELAY_SECRET, or CLOUDFLARE_EMAIL_ACCOUNT_ID and CLOUDFLARE_EMAIL_API_TOKEN (wp-config.php constants or environment variables), to route mail through Cloudflare.', 'cloudflare-email')) .
             '</p></div>';
     }
 }
