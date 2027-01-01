@@ -27,7 +27,7 @@ final class Mailer extends PHPMailer
 {
     /**
      * Called by core wp_mail() once this object has been fully populated.
-     * Never touches SMTP/mail() — dispatches to the Cloudflare API instead.
+     * Never touches SMTP/mail() — dispatches to Cloudflare instead.
      *
      * The message goes out once, with To/Cc/Bcc exactly as WordPress built them.
      * Cloudflare rejects the whole message when any recipient is on the account's
@@ -55,7 +55,7 @@ final class Mailer extends PHPMailer
         try {
             $result = Client::send($payload);
         } catch (ApiError $e) {
-            if (!$e->has(ApiError::RECIPIENT_SUPPRESSED)) {
+            if (!$e->isSuppression()) {
                 self::fail($record, $e->getMessage());
             }
             return $this->sendWithoutSuppressed($payload, $record, $e);
@@ -70,7 +70,8 @@ final class Mailer extends PHPMailer
 
     /**
      * Recover from a `recipient_suppressed` rejection: look up which recipients are
-     * suppressed (the error does not say), and re-send to the rest.
+     * suppressed (the error does not say), and re-send to the rest. Through the relay
+     * there is no list to look in, so only a message to one person can be resolved.
      *
      * @param array<string, mixed> $payload
      * @param array<string, mixed> $record
@@ -81,7 +82,7 @@ final class Mailer extends PHPMailer
         try {
             $suppressed = self::suppressedAmong(self::addresses($payload), self::domain($this->From));
         } catch (\Throwable $lookup) {
-            $reason = sprintf('could not read the suppression list (%s)', $lookup->getMessage());
+            $reason = Config::usesRelay() ? $lookup->getMessage() : sprintf('could not read the suppression list (%s)', $lookup->getMessage());
             Notifier::unidentifiedSuppression($record, $reason);
             self::fail($record, sprintf('%s — %s, so the message was not sent.', $rejection->getMessage(), $reason));
         }
@@ -137,6 +138,13 @@ final class Mailer extends PHPMailer
      */
     private static function suppressedAmong(array $addresses, string $fromDomain): array
     {
+        if (Config::usesRelay()) {
+            if (count($addresses) === 1) {
+                return $addresses;
+            }
+            throw new \RuntimeException('the email relay does not say which recipient it is');
+        }
+
         $suppressed = [];
         foreach (Client::suppressions() as $entry) {
             $email   = strtolower((string) ($entry['email'] ?? ''));

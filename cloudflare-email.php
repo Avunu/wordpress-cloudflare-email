@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name:       Cloudflare Email
- * Description:       Send all WordPress email through the Cloudflare Email Sending API and log every message. Configure via wp-config.php — no admin settings.
+ * Description:       Send all WordPress email through Cloudflare Email Sending and log every message. Configure via wp-config.php — no admin settings.
  * x-release-please-start-version
  * Version:           0.4.0
  * x-release-please-end
@@ -20,7 +20,11 @@
  * unset). CLOUDFLARE_EMAIL_LOG from the environment accepts true/false, 1/0,
  * yes/no and on/off.
  *
- * --- Required ---------------------------------------------------------------
+ * --- Required: one of these two pairs ---------------------------------------
+ * Through the email relay (used whenever its URL is set; no Cloudflare API token):
+ *   define('CLOUDFLARE_EMAIL_RELAY_URL',    'https://<relay host>/send/<tenant>');
+ *   define('CLOUDFLARE_EMAIL_RELAY_SECRET', 'the-secret-this-site-shares-with-the-relay');
+ * Straight to the Cloudflare API:
  *   define('CLOUDFLARE_EMAIL_ACCOUNT_ID', 'your-cloudflare-account-id');
  *   define('CLOUDFLARE_EMAIL_API_TOKEN',  'token-with-email-sending-permission');
  *
@@ -36,8 +40,8 @@
  *                                                       // (failures are always logged); default true
  *   define('CLOUDFLARE_EMAIL_LOG_RETENTION_DAYS', 30);  // auto-prune window; 0 = keep forever
  *
- * When ACCOUNT_ID / API_TOKEN are absent the plugin does nothing and WordPress
- * mail continues to work through its normal transport.
+ * When neither pair is complete the plugin does nothing and WordPress mail
+ * continues to work through its normal transport.
  */
 
 declare(strict_types=1);

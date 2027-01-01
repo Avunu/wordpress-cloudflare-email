@@ -1,6 +1,6 @@
 {
   "name": "avunu/cloudflare-email",
-  "description": "Send all WordPress email through the Cloudflare Email Sending API, with a log of every message. Configure via wp-config.php — no admin settings.",
+  "description": "Send all WordPress email through Cloudflare Email Sending, with a log of every message. Configure via wp-config.php — no admin settings.",
   "keywords": [
     "wordpress",
     "wordpress-plugin",

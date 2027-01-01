@@ -22,18 +22,18 @@ final class Cli
     }
 
     /**
-     * Verify the configured Cloudflare API token.
+     * Verify the configured relay secret or Cloudflare API token. Sends nothing.
      */
     public static function verify(): void
     {
         if (!Config::isConfigured()) {
-            WP_CLI::error('Not configured — set CLOUDFLARE_EMAIL_ACCOUNT_ID and CLOUDFLARE_EMAIL_API_TOKEN as wp-config.php constants or environment variables.');
+            WP_CLI::error('Not configured — set CLOUDFLARE_EMAIL_RELAY_URL and CLOUDFLARE_EMAIL_RELAY_SECRET, or CLOUDFLARE_EMAIL_ACCOUNT_ID and CLOUDFLARE_EMAIL_API_TOKEN, as wp-config.php constants or environment variables.');
         }
 
-        WP_CLI::log('Account ID: ' . Config::accountId());
+        WP_CLI::log(Config::usesRelay() ? 'Relay:      ' . Config::relayUrl() : 'Account ID: ' . Config::accountId());
         WP_CLI::log('From:       ' . (Config::fromAddress() ?? '(WordPress default)'));
 
-        $result = Client::verifyToken();
+        $result = Client::verify();
         if ($result['valid']) {
             WP_CLI::success($result['message']);
         } else {
@@ -56,7 +56,7 @@ final class Cli
         $sent = wp_mail(
             $to,
             'Cloudflare Email test',
-            "<p>This is a test message sent via the Cloudflare Email Sending API.</p>",
+            "<p>This is a test message sent via Cloudflare Email Sending.</p>",
             ['Content-Type: text/html; charset=UTF-8']
         );
 

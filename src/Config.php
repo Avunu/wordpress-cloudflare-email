@@ -13,7 +13,31 @@ final class Config
 {
     public static function isConfigured(): bool
     {
-        return self::accountId() !== '' && self::apiToken() !== '';
+        return self::usesRelay()
+            ? self::relaySecret() !== ''
+            : self::accountId() !== '' && self::apiToken() !== '';
+    }
+
+    /**
+     * Whether mail goes through the email relay instead of the Cloudflare API. The URL alone
+     * decides, so a relay with a missing secret is "not configured" rather than quietly sent
+     * with an API token left over from before.
+     */
+    public static function usesRelay(): bool
+    {
+        return self::relayUrl() !== '';
+    }
+
+    /** The relay's send URL for this site: https://<relay host>/send/<tenant>. */
+    public static function relayUrl(): string
+    {
+        return rtrim(trim(self::string('CLOUDFLARE_EMAIL_RELAY_URL')), '/');
+    }
+
+    /** The secret shared with the relay, which signs every request. */
+    public static function relaySecret(): string
+    {
+        return trim(self::string('CLOUDFLARE_EMAIL_RELAY_SECRET'));
     }
 
     public static function accountId(): string
