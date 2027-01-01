@@ -34,6 +34,8 @@ define('CLOUDFLARE_EMAIL_FROM',      'no-reply@your-verified-domain.com');
 define('CLOUDFLARE_EMAIL_FROM_NAME', 'Your Site');
 
 // Optional
+define('CLOUDFLARE_EMAIL_FORCE_FROM', true);        // send from CLOUDFLARE_EMAIL_FROM even when a plugin
+                                                    // such as WooCommerce sets its own; default false
 define('CLOUDFLARE_EMAIL_LOG', false);              // stop logging *successful* sends
                                                     // (failures are always logged); default true
 define('CLOUDFLARE_EMAIL_LOG_RETENTION_DAYS', 30);  // auto-prune window; 0 = keep forever

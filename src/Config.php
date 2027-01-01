@@ -68,13 +68,24 @@ final class Config
      */
     public static function logSuccesses(): bool
     {
-        $value = self::value('CLOUDFLARE_EMAIL_LOG');
+        return self::bool('CLOUDFLARE_EMAIL_LOG', true);
+    }
+
+    /** Whether CLOUDFLARE_EMAIL_FROM replaces the sender another plugin sets too. */
+    public static function forceFrom(): bool
+    {
+        return self::bool('CLOUDFLARE_EMAIL_FORCE_FROM', false);
+    }
+
+    private static function bool(string $name, bool $default): bool
+    {
+        $value = self::value($name);
         if ($value === null) {
-            return true;
+            return $default;
         }
         if (is_string($value)) {
             // An environment variable is always a string, and "false" is truthy.
-            return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? true;
+            return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default;
         }
         return (bool) $value;
     }
